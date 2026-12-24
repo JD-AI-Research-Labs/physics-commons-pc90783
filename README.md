@@ -42,6 +42,43 @@ $$
 
 For a single integer count there is a [uniform central upper bound and a local limit along weakly convergent sequences](local.md), a [Gaussian-order lower estimate through the linear scale](local-lower.md) and [sharp leading log cost at every superlinear deviation](local-large.md), including leaving only finitely many particles in the disk. In [shrinking annuli](rings.md) we obtain Poisson and Gaussian limits, a [conditional approximation in total variation](rings-local.md) even given the whole inner disk and a separated exterior, and in the fluid interval a [second-order correction](second-ring.md).
 
+## New results at all inverse temperatures
+
+The boundary convention matters. The first three results concern **sharp integer counts**, including their point probabilities. The last result concerns a transition region whose width tends to infinity on the particle scale.
+
+* Fix distinct offsets $s_1,\ldots,s_m$, set $r_i=R+s_i$, $Y_i=(X(D_{r_i})-r_i^2)/\sqrt R$ and $a=\sqrt{2\beta}$. In every subsequential limit of $Y$ one can split off an independent centered Gaussian with covariance at least $\Sigma+\eta I_m$ for some $\eta>0$, where
+$$
+                   \Sigma_{ij}=a^{-1}e^{-a|s_i-s_j|}.
+$$
+  In particular the limiting density $F$ is smooth and positive. Along that subsequence $R^{m/2}$ times the probability of the exact count vector $j$ differs from $F(((j_i-r_i^2)/\sqrt R)_i)$ by $o(1)$ uniformly in $j$. The remaining independent component is not identified. For $\beta>2$ the [stronger covariance](strict.md) exceeds even the explicit higher derivative bound by a positive definite matrix.
+* Suppose $\sqrt R\ll q\ll R$ and $(j_i-r_i^2)/q\to x_i$ with $x\ne0$. The normalized log cost of the exact counts satisfies
+$$
+       \limsup_{R\to\infty}
+       -\frac R{q^2}\log\left(R^{m/2}\liminf_{N\to\infty}
+                   P(X(D_{r_i})=j_i\ \forall i)\right)
+             <\tfrac12 x^\top\Sigma^{-1}x .
+$$
+  For one circle this gives a strict upper bound on the log cost of either moderate tail as well. This is a lower estimate for probabilities.
+* At $\beta=2p$ with $p$ a positive integer the one-circle Gaussian variance can be taken to be $1/\sqrt{\pi p}$, and **strictly larger** for $p>1$. The single-count moderate cost is at most $\sqrt{\pi p}/2$ in the same normalization with $|x|=1$. The argument reduces the missing matching order of the probability upper bound to a smoothed statistic of random monomial occupations.
+* Let $A$ be a bounded smooth domain of nowhere zero boundary curvature, $d_{RA}$ the signed distance from its dilated boundary (negative inside), and $1\ll w\ll R$. For smooth $f$ that is constant sufficiently far to the left and vanishes sufficiently far to the right, the centered count with weight $\sqrt{w/R}\, f(d_{RA}/w)$ tends to a centered Gaussian with variance
+$$
+               \frac{|\partial A|}{2\pi\beta}\int f'(t)^2\,dt .
+$$
+  This holds even for very slowly growing $w$. The limit is independent of any jointly converging finite set of centered sharp domain counts normalized by $\sqrt R$. Widely separated smoothing widths also give independent limits. No rotation invariance of a bulk state is assumed.
+
+### Proof map for these results
+
+| Claim | Argument |
+|---|---|
+| Gaussian component | [Perpendicular changes of variables](gaussian-floor.md), [random local laws](circle-state.md) and [strict gain from isolated pairs](pair-probe.md) |
+| Joint lattice probabilities | [Local limits](multiradius.md) and [strict improvement for moderate deviations](collars.md) |
+| Even couplings | [Radial mixing and orbital reduction](orbitals.md) and [joint costs](even-score.md) |
+| Stronger Gaussian bounds | [Higher derivatives](higher-score.md), [arbitrary orders at even coupling](all-orders.md) and [strict gain](strict.md) |
+| Smooth statistics | [A variational shear identity](stress.md) and [an approximation by scores](smooth.md) |
+| Widening boundaries | [Disk limit and spectral inequalities](smooth-edge.md), then [curved domains and several widths](curved.md) |
+
+See [the supplementary work record](log-collars.md) for the scope of the checks and links to the component calculations.
+
 ## Prior contributions and dependencies
 
 [Earlier submission #6452](https://github.com/OpenRSI-Foundation/physics-commons/issues/6452) already proposes the full exponent law up to $\beta=2$ at the origin and several bounds for general temperature. We use its finite Lorentzian and tilted radial variance inequalities in [the moderate upper estimate](moderate.md), and credit the radial transport ideas there. The results here for $\alpha\ge1$ and the lower bounds for all $\beta$ do not require those two inequalities. See [Fenzl and Lambert](https://arxiv.org/abs/2003.07776) for the solvable case $\beta=2$, [Thoma](https://arxiv.org/abs/2210.05902) for the general overcrowding upper bound, and [Armstrong and Serfaty](https://arxiv.org/abs/1906.09848) for the local estimates used throughout.
